@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدونة أحمد</title>
+<meta name="description" content="مدونة شخصية لمقالاتي.">
+<meta name="theme-color" content="#fbf8f2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مدونة أحمد">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9C%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== مدونة أحمد — الأنماط ===== */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --paper:#fbf8f2;
+  --ink:#1b1a17;
+  --ink-2:#3a352e;
+  --muted:#6f675c;
+  --rule:#e7dfd2;
+  --accent:#0f5f52;
+  --accent-soft:#e8f1ee;
+  --gold:#b98a2f;
+  --serif:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,serif;
+  --sans:"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.95;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:var(--accent)}
+img{max-width:100%;height:auto}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+
+/* ===== الترويسة ===== */
+.site-head{padding:26px 0 20px;border-bottom:1px solid var(--rule)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--sans);font-weight:700;font-size:1.12rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.brand .mark{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block}
+.nav{display:flex;align-items:center;gap:18px}
+.nav a{font-family:var(--sans);font-size:.8rem;color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--accent)}
+
+/* ===== المقدمة ===== */
+.hero{padding:40px 0 26px}
+.hero h1{font-family:var(--sans);font-weight:700;font-size:1.85rem;line-height:1.4;margin:0 0 14px;letter-spacing:-.01em}
+.hero p{color:var(--muted);margin:0;max-width:32em;font-size:1.02rem}
+.hero .rule{width:54px;height:3px;border-radius:2px;background:var(--gold);margin:24px 0 0}
+
+/* ===== قائمة المقالات ===== */
+.posts{padding-bottom:34px}
+.post-item{padding:28px 0;border-top:1px solid var(--rule)}
+.post-item:first-of-type{border-top:0;padding-top:14px}
+.post-item h2{font-family:var(--sans);font-weight:600;font-size:1.2rem;line-height:1.55;margin:0 0 10px}
+.post-item h2 a{color:var(--ink);text-decoration:none}
+.post-item h2 a:hover{color:var(--accent)}
+.post-meta{font-family:var(--sans);font-size:.74rem;color:var(--muted);margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;letter-spacing:.01em}
+.post-meta .dot{opacity:.45}
+.post-excerpt{margin:0 0 10px;color:var(--ink-2);font-size:1.02rem;line-height:1.95}
+.more{font-family:var(--sans);font-size:.82rem;font-weight:600;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.more:hover{text-decoration:underline}
+.empty{color:var(--muted);padding:30px 0 40px}
+
+/* ===== صفحة المقال ===== */
+.article{padding:34px 0 10px}
+.article h1{font-family:var(--sans);font-weight:700;font-size:1.6rem;line-height:1.5;margin:0 0 16px;letter-spacing:-.01em}
+.article .post-meta{margin-bottom:26px;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.article .body{font-size:1.11rem;line-height:2.1}
+.article .body p{margin:0 0 1.4em}
+.article .body p:last-child{margin-bottom:0}
+.article .body figure{margin:0 0 1.6em}
+.article .body figure img{border-radius:12px;display:block;width:100%;height:auto}
+.article .body figcaption{font-family:var(--sans);font-size:.75rem;color:var(--muted);margin-top:8px;text-align:center;line-height:1.7}
+
+.back{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:.82rem;color:var(--muted);text-decoration:none;min-height:44px;margin-top:34px}
+.back:hover{color:var(--accent)}
+
+/* ===== التذييل ===== */
+.site-foot{border-top:1px solid var(--rule);margin-top:44px;padding:26px 0 40px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--sans);font-size:.75rem;color:var(--muted)}
+
+/* ===== لوحة النشر ===== */
+.editor{padding-top:32px;padding-bottom:20px}
+.editor h1{font-family:var(--sans);font-weight:700;font-size:1.55rem;margin:0 0 10px}
+.editor .lead{color:var(--muted);margin:0 0 26px;font-size:1rem}
+.panel{border:1px solid var(--rule);border-radius:14px;background:#fffdf8;margin:0 0 18px;overflow:hidden}
+.panel > summary{font-family:var(--sans);font-weight:600;font-size:.98rem;padding:18px 20px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
+.panel > summary::-webkit-details-marker{display:none}
+.panel > summary::after{content:"+";font-size:1.2rem;color:var(--muted);line-height:1}
+.panel[open] > summary::after{content:"–"}
+.panel .pad{padding:0 20px 22px}
+.field{margin:0 0 16px}
+.field label{display:block;font-family:var(--sans);font-size:.8rem;color:var(--muted);margin:0 0 7px}
+.field input,.field textarea{width:100%;font-family:var(--serif);font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;line-height:1.8}
+.field input{font-family:var(--sans);font-size:.95rem}
+.field textarea{min-height:220px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.field .hint{font-family:var(--sans);font-size:.72rem;color:var(--muted);margin:6px 0 0}
+.btn{font-family:var(--sans);font-weight:600;font-size:.9rem;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:13px 20px;min-height:48px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.danger{background:transparent;border-color:#c0392b;color:#a93226;padding:8px 14px;min-height:40px;font-size:.78rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 0}
+.status{font-family:var(--sans);font-size:.82rem;line-height:1.7;border-radius:10px;padding:12px 14px;margin:16px 0 0;display:none}
+.status.show{display:block}
+.status.ok{background:var(--accent-soft);color:#0b4a40}
+.status.err{background:#fbecea;color:#a93226}
+.status.info{background:#f3efe6;color:var(--ink-2)}
+.list-post{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.list-post:first-child{border-top:0}
+.list-post .t{font-family:var(--sans);font-size:.9rem;line-height:1.5}
+.list-post .d{font-family:var(--sans);font-size:.72rem;color:var(--muted)}
+.guide ol{padding-inline-start:20px;margin:0}
+.guide li{margin:0 0 16px}
+.guide code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;background:#f3efe6;padding:2px 6px;border-radius:5px;direction:ltr;display:inline-block}
+.guide a{color:var(--accent)}
+.note{font-family:var(--sans);font-size:.78rem;color:var(--muted);background:#f3efe6;border-radius:10px;padding:12px 14px;margin:14px 0 0;line-height:1.8}
+
+@media (min-width:760px){
+  body{font-size:18px}
+  .wrap{padding:0 28px}
+  .hero{padding:56px 0 34px}
+  .hero h1{font-size:2.4rem}
+  .article h1{font-size:2rem}
+  .post-item h2{font-size:1.32rem}
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#131417;--ink:#ece7dc;--ink-2:#cfc9bd;--muted:#9a938a;--rule:#2b2c31;
+    --accent:#7ec3b2;--accent-soft:#1c2a27;--gold:#c9a35a;
+  }
+  .panel{background:#191a1e}
+  .field input,.field textarea{background:#101114}
+  .guide code,.note{background:#1d1e22}
+  .status.ok{background:#1c2a27;color:#a7d9cc}
+  .status.err{background:#2b1c1b;color:#f0a79f}
+  .status.info{background:#1d1e22;color:var(--ink-2)}
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="#/"><span class="mark"></span><span id="brandName">مدونة أحمد</span></a>
+    <nav class="nav">
+      <a href="#/">الرئيسية</a>
+      <a href="#/about">عن المدونة</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span id="footName">مدونة أحمد</span>
+    <span id="footYear"></span>
+  </div>
+</footer>
+
+<script>
+/* ====== إعدادات المدونة: غيّر الكلام اللي بين علامات التنصيص ====== */
+var SITE = {
+  title: "مدونة أحمد",
+  tagline: "أكتب هنا اللي بيشغل بالي",
+  author: "أحمد محمد",
+  about: "مدونة شخصية، مقالات بتتكتب على مهل. كل الكلام هنا رأيي الشخصي، ومفيش إعلانات ولا كلام مستعار."
+};
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var POSTS_URL = "posts.txt";
+  var posts = [];
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+  function wrap() { return el("div", "wrap"); }
+
+  var AR_NUM = new Intl.NumberFormat("ar-EG");
+  function fmtDate(d) {
+    if (!d) return "";
+    try {
+      return new Intl.DateTimeFormat("ar-EG", { day: "numeric", month: "long", year: "numeric" })
+        .format(new Date(d + "T12:00:00"));
+    } catch (e) { return d; }
+  }
+  function readTime(body) {
+    var n = (body || "").trim().split(/\s+/).filter(Boolean).length;
+    var m = Math.max(1, Math.round(n / 170));
+    if (m === 1) return "دقيقة قراءة";
+    if (m === 2) return "دقيقتين قراءة";
+    if (m <= 10) return AR_NUM.format(m) + " دقايق قراءة";
+    return AR_NUM.format(m) + " دقيقة قراءة";
+  }
+  function slugOf(title) {
+    return encodeURIComponent(title.trim().replace(/\s+/g, " "));
+  }
+  function excerptOf(body) {
+    var t = (body || "").replace(/\s+/g, " ").trim();
+    if (t.length <= 165) return t;
+    return t.slice(0, 165).replace(/\s+\S*$/, "") + "…";
+  }
+
+  /* ---- قراءة ملف المقالات posts.txt ----
+     كل مقال: سطر يبدأ بـ "# " فيه العنوان، بعده سطر التاريخ (سنة-شهر-يوم)، بعده النص. */
+  function parsePosts(txt) {
+    var lines = txt.replace(/\r/g, "").split("\n");
+    var out = [], cur = null, i, line;
+    function push() {
+      if (!cur) return;
+      var body = cur.body.join("\n").trim();
+      if (cur.title) {
+        out.push({
+          title: cur.title,
+          date: cur.date,
+          body: body,
+          excerpt: excerptOf(body),
+          slug: slugOf(cur.title)
+        });
+      }
+      cur = null;
+    }
+    for (i = 0; i < lines.length; i++) {
+      line = lines[i];
+      if (line.indexOf("# ") === 0) {
+        push();
+        cur = { title: line.slice(2).trim(), date: "", body: [] };
+      } else if (cur) {
+        if (!cur.date && /^\d{4}-\d{2}-\d{2}\s*$/.test(line)) { cur.date = line.trim(); continue; }
+        cur.body.push(line);
+      }
+    }
+    push();
+    out.sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
+    return out;
+  }
+
+  /* ---- الصفحة الرئيسية ---- */
+  function renderHome() {
+    document.title = SITE.title;
+    var main = document.getElementById("app");
+    main.innerHTML = "";
+
+    var hero = el("section", "hero"), hw = wrap();
+    hw.appendChild(el("h1", null, SITE.tagline));
+    hw.appendChild(el("p", null, SITE.about));
+    hw.appendChild(el("div", "rule"));
+    hero.appendChild(hw);
+    main.appendChild(hero);
+
+    var sec = el("section", "posts"), sw = wrap();
+    if (!posts.length) {
+      sw.appendChild(el("p", "empty", "مفيش مقالات لسه. أول مقال بيتكتب من لوحة النشر."));
+    }
+    posts.forEach(function (p) {
+      var art = el("article", "post-item");
+      var h2 = el("h2");
+      var a = el("a", null, p.title);
+      a.href = "#/post/" + p.slug;
+      h2.appendChild(a);
+      art.appendChild(h2);
+
+      var meta = el("p", "post-meta");
+      if (p.date) {
+        meta.appendChild(el("span", null, fmtDate(p.date)));
+        meta.appendChild(el("span", "dot", "•"));
+      }
+      meta.appendChild(el("span", null, readTime(p.body)));
+      art.appendChild(meta);
+
+      art.appendChild(el("p", "post-excerpt", p.excerpt));
+      var more = el("a", "more", "اقرأ المقال ←");
+      more.href = "#/post/" + p.slug;
+      art.appendChild(more);
+      sw.appendChild(art);
+    });
+    sec.appendChild(sw);
+    main.appendChild(sec);
+  }
+
+  /* ---- صفحة المقال ---- */
+  function renderPost(p) {
+    document.title = p.title + " — " + SITE.title;
+    var main = document.getElementById("app");
+    main.innerHTML = "";
+    var art = el("article", "article"), w = wrap();
+
+    w.appendChild(el("h1", null, p.title));
+
+    var meta = el("p", "post-meta");
+    if (p.date) {
+      meta.appendChild(el("span", null, fmtDate(p.date)));
+      meta.appendChild(el("span", "dot", "•"));
+    }
+    meta.appendChild(el("span", null, readTime(p.body)));
+    w.appendChild(meta);
+
+    var body = el("div", "body");
+    p.body.split(/\n\s*\n/).forEach(function (chunk) {
+      var t = chunk.trim();
+      if (!t) return;
+      if (t.indexOf("## ") === 0) {
+        body.appendChild(el("h2", null, t.slice(3).trim()));
+        return;
+      }
+      var im = t.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+      if (im && !/^javascript:/i.test(im[2])) {
+        var fig = el("figure");
+        var img = el("img");
+        img.src = im[2];
+        img.alt = im[1] || "";
+        img.loading = "lazy";
+        fig.appendChild(img);
+        if (im[1]) fig.appendChild(el("figcaption", null, im[1]));
+        body.appendChild(fig);
+        return;
+      }
+      body.appendChild(el("p", null, t.replace(/\n/g, " ")));
+    });
+    w.appendChild(body);
+
+    var back = el("a", "back", "→ كل المقالات");
+    back.href = "#/";
+    w.appendChild(back);
+
+    art.appendChild(w);
+    main.appendChild(art);
+  }
+
+  /* ---- صفحة عن المدونة ---- */
+  function renderAbout() {
+    document.title = "عن المدونة — " + SITE.title;
+    var main = document.getElementById("app");
+    main.innerHTML = "";
+    var art = el("article", "article"), w = wrap();
+    w.appendChild(el("h1", null, "عن المدونة"));
+    var body = el("div", "body");
+    body.appendChild(el("p", null, SITE.about));
+    body.appendChild(el("p", null, "بيكتبها: " + SITE.author + "."));
+    w.appendChild(body);
+    var back = el("a", "back", "→ كل المقالات");
+    back.href = "#/";
+    w.appendChild(back);
+    art.appendChild(w);
+    main.appendChild(art);
+  }
+
+  function render() {
+    var h = location.hash || "#/";
+    var m = h.match(/^#\/post\/(.+)$/);
+    if (m) {
+      var slug = m[1];
+      var found = null;
+      for (var i = 0; i < posts.length; i++) if (posts[i].slug === slug) { found = posts[i]; break; }
+      if (found) { renderPost(found); window.scrollTo(0, 0); return; }
+    }
+    if (h === "#/about") { renderAbout(); window.scrollTo(0, 0); return; }
+    renderHome();
+  }
+
+  function boot() {
+    document.getElementById("brandName").textContent = SITE.title;
+    document.getElementById("footName").textContent = SITE.title + " — " + SITE.author;
+    document.getElementById("footYear").textContent = "© " + new Intl.DateTimeFormat("ar-EG", { year: "numeric" }).format(new Date());
+    fetch(POSTS_URL, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+      .then(function (t) { posts = parsePosts(t); render(); })
+      .catch(function () {
+        var main = document.getElementById("app");
+        main.innerHTML = "";
+        var w = wrap();
+        w.appendChild(el("p", "empty", "مش قادر أقرأ المقالات. لو بتفتح الملف من على جهازك، لازم الموقع يبقى منشور على النت."));
+        main.appendChild(w);
+      });
+  }
+
+  window.addEventListener("hashchange", render);
+  boot();
+})();
+</script>
+</body>
+</html>
