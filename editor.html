@@ -104,6 +104,8 @@ img{max-width:100%;height:auto}
 .btn:hover{filter:brightness(1.08)}
 .btn:disabled{opacity:.55;cursor:default}
 .btn.ghost{background:transparent;color:var(--accent)}
+.btn.edit{padding:8px 14px;min-height:40px;font-size:.78rem}
+.list-post .acts{display:flex;gap:8px}
 .btn.danger{background:transparent;border-color:#c0392b;color:#a93226;padding:8px 14px;min-height:40px;font-size:.78rem}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 0}
 .status{font-family:var(--sans);font-size:.82rem;line-height:1.7;border-radius:10px;padding:12px 14px;margin:16px 0 0;display:none}
@@ -158,7 +160,7 @@ img{max-width:100%;height:auto}
   <p class="lead">اكتب المقال هنا، واضغط انشر، ويظهر على الموقع في خلال دقيقة. الصفحة دي على موبايلك بس، ومحدش بيشوفها غيرك.</p>
 
   <details class="panel" open>
-    <summary>١. اكتب مقال جديد</summary>
+    <summary id="formTitle">١. اكتب مقال جديد</summary>
     <div class="pad">
       <div class="field">
         <label for="title">عنوان المقال</label>
@@ -176,6 +178,7 @@ img{max-width:100%;height:auto}
       <div class="actions">
         <button class="btn" id="publishBtn" type="button">انشر على الموقع</button>
         <button class="btn ghost" id="copyBtn" type="button">انسخ المقال كنص</button>
+        <button class="btn ghost" id="cancelEditBtn" type="button" style="display:none">إلغاء التعديل</button>
       </div>
       <div class="status" id="status"></div>
     </div>
@@ -370,6 +373,26 @@ img{max-width:100%;height:auto}
       });
   }
 
+  var editing = null;
+  function leaveEdit() {
+    editing = null;
+    $("publishBtn").textContent = "انشر على الموقع";
+    $("cancelEditBtn").style.display = "none";
+    $("formTitle").textContent = "١. اكتب مقال جديد";
+  }
+  function startEdit(firstLine, date, body) {
+    editing = firstLine;
+    $("title").value = firstLine.slice(2).trim();
+    $("date").value = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : $("date").value;
+    $("body").value = body;
+    $("publishBtn").textContent = "احفظ التعديل";
+    $("cancelEditBtn").style.display = "";
+    $("formTitle").textContent = "١. تعديل مقال";
+    var p = $("formTitle").parentNode; p.open = true;
+    setStatus($("status"), "info", "بتعدّل مقال. غيّر اللي عايزه واضغط احفظ التعديل.");
+    p.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function blockFor(title, date, body) {
     var clean = body.replace(/\r/g, "").replace(/^\s+|\s+$/g, "");
     return "# " + title + "\n" + date + "\n" + clean + "\n\n";
@@ -400,7 +423,20 @@ img{max-width:100%;height:auto}
     btn.disabled = true;
     setStatus(st, "info", "بينشر...");
 
+    var wasEditing = editing;
     getFile(s).then(function (cur) {
+      var blocks = splitBlocks(cur.text);
+      if (wasEditing) {
+        var found = false;
+        var out = blocks.map(function (b) {
+          if (!found && b.split("\n")[0] === wasEditing) { found = true; return blockFor(title, date, body); }
+          return b;
+        });
+        if (!found) throw new Error("المقال ده مش موجود. اضغط حدّث القائمة وجرّب تاني.");
+        var dup = out.filter(function (b) { return b.split("\n")[0] === "# " + title; }).length;
+        if (dup > 1) throw new Error("فيه مقال تاني بنفس العنوان. غيّر العنوان شوية.");
+        return putFile(s, out.join(""), cur.sha, "تعديل مقال: " + title);
+      }
       if (cur.text.indexOf("# " + title + "\n") !== -1) {
         throw new Error("فيه مقال بنفس العنوان منشور قبل كده. غيّر العنوان شوية.");
       }
@@ -408,11 +444,18 @@ img{max-width:100%;height:auto}
       return putFile(s, next, cur.sha, "نشر مقال: " + title);
     }).then(function () {
       var site = "https://" + s.owner + ".github.io/" + s.repo + "/";
-      setStatus(st, "ok", "تم النشر ✓ المقال هيظهر على الموقع في خلال دقيقة: " + site);
+      setStatus(st, "ok", (wasEditing ? "اتحفظ التعديل ✓ هيظهر على الموقع في خلال دقيقة: " : "تم النشر ✓ المقال هيظهر على الموقع في خلال دقيقة: ") + site);
       $("title").value = ""; $("body").value = "";
+      leaveEdit();
+      if ($("postList").children.length) refresh();
     }).catch(function (e) {
       setStatus(st, "err", e.message || "حصلت مشكلة، جرّب تاني.");
     }).then(function () { btn.disabled = false; });
+  });
+
+  $("cancelEditBtn").addEventListener("click", function () {
+    leaveEdit(); $("title").value = ""; $("body").value = "";
+    setStatus($("status"), "info", "اتلغى التعديل.");
   });
 
   $("copyBtn").addEventListener("click", function () {
@@ -476,6 +519,13 @@ img{max-width:100%;height:auto}
       left.appendChild(t); left.appendChild(d);
       row.appendChild(left);
 
+      var acts = document.createElement("div"); acts.className = "acts";
+      var ed = document.createElement("button");
+      ed.className = "btn ghost edit"; ed.type = "button"; ed.textContent = "عدّل";
+      ed.addEventListener("click", function () {
+        startEdit(firstLine, date, lines.slice(2).join("\n").replace(/^\s+|\s+$/g, ""));
+      });
+      acts.appendChild(ed);
       var del = document.createElement("button");
       del.className = "btn danger";
       del.type = "button";
@@ -489,7 +539,7 @@ img{max-width:100%;height:auto}
         setStatus($("status3"), "info", "بيمسح...");
         getFile(s).then(function (cur) {
           var kept = splitBlocks(cur.text).filter(function (b2) {
-            return b2.indexOf(firstLine) !== 0;
+            return b2.split("\n")[0] !== firstLine;
           }).join("");
           return putFile(s, kept, cur.sha, "مسح مقال: " + title);
         }).then(function () {
@@ -500,7 +550,8 @@ img{max-width:100%;height:auto}
           del.disabled = false;
         });
       });
-      row.appendChild(del);
+      acts.appendChild(del);
+      row.appendChild(acts);
       box.appendChild(row);
     });
   }
