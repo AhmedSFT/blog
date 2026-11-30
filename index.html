@@ -83,7 +83,11 @@ img{max-width:100%;height:auto}
 
 /* ===== التذييل ===== */
 .site-foot{border-top:1px solid var(--rule);margin-top:44px;padding:26px 0 40px}
-.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--sans);font-size:.75rem;color:var(--muted)}
+.site-foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--sans);font-size:.75rem;color:var(--muted)}
+.contact{display:flex;align-items:center;gap:4px}
+.contact a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;color:var(--muted)}
+.contact a:hover{color:var(--accent);background:var(--accent-soft)}
+.contact svg{width:19px;height:19px;fill:currentColor;display:block}
 
 /* ===== لوحة النشر ===== */
 .editor{padding-top:32px;padding-bottom:20px}
@@ -163,6 +167,7 @@ img{max-width:100%;height:auto}
 <footer class="site-foot">
   <div class="wrap">
     <span id="footName">مدونة أحمد</span>
+    <div class="contact" id="footContact" aria-label="تواصل معي"></div>
     <span id="footYear"></span>
   </div>
 </footer>
@@ -173,7 +178,14 @@ var SITE = {
   title: "مدونة أحمد",
   tagline: "أكتب هنا اللي بيشغل بالي",
   author: "أحمد محمد",
-  about: "مدونة شخصية، مقالات بتتكتب على مهل. كل الكلام هنا رأيي الشخصي، ومفيش إعلانات ولا كلام مستعار."
+  about: "مدونة شخصية، مقالات بتتكتب على مهل. كل الكلام هنا رأيي الشخصي، ومفيش إعلانات ولا كلام مستعار.",
+  /* روابط التواصل اللي بتظهر أسفل الموقع. شيل أي سطر لو مش عايزه يظهر. */
+  contact: {
+    email: "sft5077@gmail.com",
+    facebook: "https://www.facebook.com/share/14wVXPzqf29/",
+    telegram: "https://t.me/sft5077",
+    instagram: "https://www.instagram.com/ahmed_mohamed142142"
+  }
 };
 </script>
 
@@ -374,10 +386,36 @@ var SITE = {
     renderHome();
   }
 
+  /* ---- أيقونات التواصل في التذييل ---- */
+  var ICONS = {
+    email: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm1.8-.5L12 12.2 20.2 5H3.8ZM20 6.6l-8 7.2-8-7.2V18h16V6.6Z"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21.9v-7.4h2.5l.4-2.9h-2.9V9.7c0-.8.2-1.4 1.4-1.4h1.6V5.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2H7.8v2.9h2.5v7.4h3.2Z"/></svg>',
+    telegram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.6 18.8 19c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-.9.5l.3-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.1 13.2l-4.5-1.4c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.5 1Z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7A3 3 0 1 1 12 9a3 3 0 0 1 0 6Zm6-7.8a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM12 4.2c-2.5 0-2.8 0-3.8.1-2.7.1-4 1.5-4.1 4.1 0 1 0 1.3 0 3.8s0 2.8.1 3.8c.1 2.6 1.4 4 4.1 4.1 1 .1 1.3.1 3.8.1s2.8 0 3.8-.1c2.7-.1 4-1.5 4.1-4.1.1-1 .1-1.3.1-3.8s0-2.8-.1-3.8c-.1-2.6-1.4-4-4.1-4.1-1-.1-1.3-.1-3.9-.1Zm0-1.9c2.6 0 2.9 0 3.9.1 3.7.2 5.3 1.8 5.5 5.5.1 1 .1 1.2.1 3.9s0 2.9-.1 3.9c-.2 3.7-1.8 5.3-5.5 5.5-1 .1-1.2.1-3.9.1s-2.9 0-3.9-.1c-3.7-.2-5.3-1.8-5.5-5.5-.1-1-.1-1.2-.1-3.9s0-2.9.1-3.9c.2-3.7 1.8-5.3 5.5-5.5 1-.1 1.2-.1 3.9-.1Z"/></svg>'
+  };
+  var CONTACT_LABELS = { email: "إيميل", facebook: "فيسبوك", telegram: "تليجرام", instagram: "إنستجرام" };
+
+  function renderContact() {
+    var box = document.getElementById("footContact");
+    if (!box || !SITE.contact) return;
+    ["email", "facebook", "telegram", "instagram"].forEach(function (key) {
+      var v = SITE.contact[key];
+      if (!v) return;
+      var a = el("a");
+      a.href = key === "email" ? "mailto:" + v : v;
+      a.title = CONTACT_LABELS[key];
+      a.setAttribute("aria-label", CONTACT_LABELS[key]);
+      if (key !== "email") { a.target = "_blank"; a.rel = "noopener"; }
+      a.innerHTML = ICONS[key];
+      box.appendChild(a);
+    });
+  }
+
   function boot() {
     document.getElementById("brandName").textContent = SITE.title;
     document.getElementById("footName").textContent = SITE.title + " — " + SITE.author;
     document.getElementById("footYear").textContent = "© " + new Intl.DateTimeFormat("ar-EG", { year: "numeric" }).format(new Date());
+    renderContact();
     fetch(POSTS_URL, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
       .then(function (t) { posts = parsePosts(t); render(); })
