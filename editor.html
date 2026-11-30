@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة النشر — مدونة أحمد</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbf8f2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9C%8D%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== مدونة أحمد — الأنماط ===== */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --paper:#fbf8f2;
+  --ink:#1b1a17;
+  --ink-2:#3a352e;
+  --muted:#6f675c;
+  --rule:#e7dfd2;
+  --accent:#0f5f52;
+  --accent-soft:#e8f1ee;
+  --gold:#b98a2f;
+  --serif:"Noto Naskh Arabic","Amiri","Segoe UI",Tahoma,serif;
+  --sans:"Noto Kufi Arabic","Segoe UI",Tahoma,sans-serif;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:1.95;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:var(--accent)}
+img{max-width:100%;height:auto}
+.wrap{max-width:720px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+
+/* ===== الترويسة ===== */
+.site-head{padding:26px 0 20px;border-bottom:1px solid var(--rule)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--sans);font-weight:700;font-size:1.12rem;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.brand .mark{width:9px;height:9px;border-radius:50%;background:var(--gold);display:inline-block}
+.nav{display:flex;align-items:center;gap:18px}
+.nav a{font-family:var(--sans);font-size:.8rem;color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--accent)}
+
+/* ===== المقدمة ===== */
+.hero{padding:40px 0 26px}
+.hero h1{font-family:var(--sans);font-weight:700;font-size:1.85rem;line-height:1.4;margin:0 0 14px;letter-spacing:-.01em}
+.hero p{color:var(--muted);margin:0;max-width:32em;font-size:1.02rem}
+.hero .rule{width:54px;height:3px;border-radius:2px;background:var(--gold);margin:24px 0 0}
+
+/* ===== قائمة المقالات ===== */
+.posts{padding-bottom:34px}
+.post-item{padding:28px 0;border-top:1px solid var(--rule)}
+.post-item:first-of-type{border-top:0;padding-top:14px}
+.post-item h2{font-family:var(--sans);font-weight:600;font-size:1.2rem;line-height:1.55;margin:0 0 10px}
+.post-item h2 a{color:var(--ink);text-decoration:none}
+.post-item h2 a:hover{color:var(--accent)}
+.post-meta{font-family:var(--sans);font-size:.74rem;color:var(--muted);margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;letter-spacing:.01em}
+.post-meta .dot{opacity:.45}
+.post-excerpt{margin:0 0 10px;color:var(--ink-2);font-size:1.02rem;line-height:1.95}
+.more{font-family:var(--sans);font-size:.82rem;font-weight:600;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.more:hover{text-decoration:underline}
+.empty{color:var(--muted);padding:30px 0 40px}
+
+/* ===== صفحة المقال ===== */
+.article{padding:34px 0 10px}
+.article h1{font-family:var(--sans);font-weight:700;font-size:1.6rem;line-height:1.5;margin:0 0 16px;letter-spacing:-.01em}
+.article .post-meta{margin-bottom:26px;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.article .body{font-size:1.11rem;line-height:2.1}
+.article .body p{margin:0 0 1.4em}
+.article .body p:last-child{margin-bottom:0}
+.article .body figure{margin:0 0 1.6em}
+.article .body figure img{border-radius:12px;display:block;width:100%;height:auto}
+.article .body figcaption{font-family:var(--sans);font-size:.75rem;color:var(--muted);margin-top:8px;text-align:center;line-height:1.7}
+
+.back{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:.82rem;color:var(--muted);text-decoration:none;min-height:44px;margin-top:34px}
+.back:hover{color:var(--accent)}
+
+/* ===== التذييل ===== */
+.site-foot{border-top:1px solid var(--rule);margin-top:44px;padding:26px 0 40px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--sans);font-size:.75rem;color:var(--muted)}
+
+/* ===== لوحة النشر ===== */
+.editor{padding-top:32px;padding-bottom:20px}
+.editor h1{font-family:var(--sans);font-weight:700;font-size:1.55rem;margin:0 0 10px}
+.editor .lead{color:var(--muted);margin:0 0 26px;font-size:1rem}
+.panel{border:1px solid var(--rule);border-radius:14px;background:#fffdf8;margin:0 0 18px;overflow:hidden}
+.panel > summary{font-family:var(--sans);font-weight:600;font-size:.98rem;padding:18px 20px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
+.panel > summary::-webkit-details-marker{display:none}
+.panel > summary::after{content:"+";font-size:1.2rem;color:var(--muted);line-height:1}
+.panel[open] > summary::after{content:"–"}
+.panel .pad{padding:0 20px 22px}
+.field{margin:0 0 16px}
+.field label{display:block;font-family:var(--sans);font-size:.8rem;color:var(--muted);margin:0 0 7px}
+.field input,.field textarea{width:100%;font-family:var(--serif);font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;line-height:1.8}
+.field input{font-family:var(--sans);font-size:.95rem}
+.field textarea{min-height:220px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.field .hint{font-family:var(--sans);font-size:.72rem;color:var(--muted);margin:6px 0 0}
+.btn{font-family:var(--sans);font-weight:600;font-size:.9rem;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:13px 20px;min-height:48px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.danger{background:transparent;border-color:#c0392b;color:#a93226;padding:8px 14px;min-height:40px;font-size:.78rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 0}
+.status{font-family:var(--sans);font-size:.82rem;line-height:1.7;border-radius:10px;padding:12px 14px;margin:16px 0 0;display:none}
+.status.show{display:block}
+.status.ok{background:var(--accent-soft);color:#0b4a40}
+.status.err{background:#fbecea;color:#a93226}
+.status.info{background:#f3efe6;color:var(--ink-2)}
+.list-post{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--rule)}
+.list-post:first-child{border-top:0}
+.list-post .t{font-family:var(--sans);font-size:.9rem;line-height:1.5}
+.list-post .d{font-family:var(--sans);font-size:.72rem;color:var(--muted)}
+.guide ol{padding-inline-start:20px;margin:0}
+.guide li{margin:0 0 16px}
+.guide code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;background:#f3efe6;padding:2px 6px;border-radius:5px;direction:ltr;display:inline-block}
+.guide a{color:var(--accent)}
+.note{font-family:var(--sans);font-size:.78rem;color:var(--muted);background:#f3efe6;border-radius:10px;padding:12px 14px;margin:14px 0 0;line-height:1.8}
+
+@media (min-width:760px){
+  body{font-size:18px}
+  .wrap{padding:0 28px}
+  .hero{padding:56px 0 34px}
+  .hero h1{font-size:2.4rem}
+  .article h1{font-size:2rem}
+  .post-item h2{font-size:1.32rem}
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#131417;--ink:#ece7dc;--ink-2:#cfc9bd;--muted:#9a938a;--rule:#2b2c31;
+    --accent:#7ec3b2;--accent-soft:#1c2a27;--gold:#c9a35a;
+  }
+  .panel{background:#191a1e}
+  .field input,.field textarea{background:#101114}
+  .guide code,.note{background:#1d1e22}
+  .status.ok{background:#1c2a27;color:#a7d9cc}
+  .status.err{background:#2b1c1b;color:#f0a79f}
+  .status.info{background:#1d1e22;color:var(--ink-2)}
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark"></span><span>مدونة أحمد</span></a>
+    <nav class="nav"><a href="index.html">افتح الموقع ←</a></nav>
+  </div>
+</header>
+
+<main class="wrap editor">
+  <h1>لوحة النشر</h1>
+  <p class="lead">اكتب المقال هنا، واضغط انشر، ويظهر على الموقع في خلال دقيقة. الصفحة دي على موبايلك بس، ومحدش بيشوفها غيرك.</p>
+
+  <details class="panel" open>
+    <summary>١. اكتب مقال جديد</summary>
+    <div class="pad">
+      <div class="field">
+        <label for="title">عنوان المقال</label>
+        <input id="title" type="text" placeholder="مثال: ليه بدأت أكتب" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="date">التاريخ</label>
+        <input id="date" type="date">
+      </div>
+      <div class="field">
+        <label for="body">نص المقال</label>
+        <textarea id="body" placeholder="اكتب هنا. سيب سطر فاضي بين كل فقرة والتانية."></textarea>
+        <p class="hint">سطر فاضي = فقرة جديدة. سطر يبدأ بـ ## = عنوان فرعي. وعايز صورة؟ ارفعها في مجلد images في المستودع، وحط سطر زي: <span dir="ltr">![وصف](images/photo.jpg)</span></p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="publishBtn" type="button">انشر على الموقع</button>
+        <button class="btn ghost" id="copyBtn" type="button">انسخ المقال كنص</button>
+      </div>
+      <div class="status" id="status"></div>
+    </div>
+  </details>
+
+  <details class="panel" id="settingsPanel">
+    <summary>٢. الإعدادات (بتتعمل مرة واحدة)</summary>
+    <div class="pad">
+      <div class="field">
+        <label for="owner">اسم المستخدم على GitHub</label>
+        <input id="owner" type="text" placeholder="ahmed" autocomplete="off" dir="ltr">
+      </div>
+      <div class="field">
+        <label for="repo">اسم المستودع</label>
+        <input id="repo" type="text" placeholder="blog" autocomplete="off" dir="ltr">
+      </div>
+      <div class="field">
+        <label for="branch">الفرع</label>
+        <input id="branch" type="text" placeholder="main" autocomplete="off" dir="ltr">
+        <p class="hint">سيبه main إلا لو غيّرته انت.</p>
+      </div>
+      <div class="field">
+        <label for="path">اسم ملف المقالات</label>
+        <input id="path" type="text" placeholder="posts.txt" autocomplete="off" dir="ltr">
+        <p class="hint">سيبه posts.txt زي ما هو.</p>
+      </div>
+      <div class="field">
+        <label for="token">التوكن (مفتاح النشر)</label>
+        <input id="token" type="password" placeholder="github_pat_..." autocomplete="off" dir="ltr">
+        <p class="hint">بيتحفظ على موبايلك انت بس، ومش بيتبعت لأي حد تاني. امسحه في أي وقت.</p>
+      </div>
+      <div class="actions">
+        <button class="btn" id="saveBtn" type="button">احفظ الإعدادات</button>
+        <button class="btn ghost" id="testBtn" type="button">اختبر الاتصال</button>
+      </div>
+      <div class="status" id="status2"></div>
+      <p class="note">مش عارف تجيب التوكن؟ اقرأ خطوة ٥ في الدليل تحت.</p>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>٣. مقالاتك المنشورة</summary>
+    <div class="pad">
+      <div class="actions" style="margin-bottom:12px">
+        <button class="btn ghost" id="refreshBtn" type="button">حدّث القائمة</button>
+      </div>
+      <div id="postList"><p class="hint">اضغط "حدّث القائمة" علشان تشوف مقالاتك.</p></div>
+      <div class="status" id="status3"></div>
+    </div>
+  </details>
+
+  <details class="panel guide">
+    <summary>٤. دليل التركيب من الأول</summary>
+    <div class="pad">
+      <ol>
+        <li>
+          <strong>اعمل حساب GitHub</strong> (مجاني): افتح
+          <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>
+          وسجّل بإيميلك. اختار اسم مستخدم بسيط بالحروف اللاتينية، لأنه هيبقى جزء من لينك موقعك.
+        </li>
+        <li>
+          <strong>اعمل مستودع جديد:</strong> افتح
+          <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>،
+          الاسم <code>blog</code>، واختار <code>Public</code>، وبعدين <code>Create repository</code>.
+        </li>
+        <li>
+          <strong>ارفع الملفات التلاتة:</strong> من صفحة المستودع اضغط <code>Add file</code> ←
+          <code>Upload files</code>، واختار <code>index.html</code> و <code>posts.txt</code> و
+          <code>editor.html</code> من الموبايل، وبعدين <code>Commit changes</code>.
+        </li>
+        <li>
+          <strong>شغّل الموقع:</strong> من المستودع افتح <code>Settings</code> ← <code>Pages</code>،
+          وتحت <code>Build and deployment</code> اختار <code>Deploy from a branch</code>،
+          والفرع <code>main</code> والمجلد <code>/ (root)</code>، واضغط <code>Save</code>.
+          استنى دقيقة، ولينك موقعك هيبقى: <code>https://اسم-المستخدم.github.io/blog/</code>
+        </li>
+        <li>
+          <strong>اعمل مفتاح النشر (التوكن):</strong> افتح
+          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">إعدادات التوكنات</a>،
+          واختار <code>Fine-grained token</code>. اكتب أي اسم، واختار مدة الصلاحية، وتحت
+          <code>Repository access</code> اختار <code>Only select repositories</code> وحدد <code>blog</code>.
+          وتحت <code>Permissions</code> ← <code>Contents</code> اختار <code>Read and write</code>.
+          اضغط <code>Generate token</code> وانسخ التوكن وحطه في الإعدادات فوق.
+        </li>
+        <li>
+          <strong>جرّب:</strong> اضغط "اختبر الاتصال". لو ظهر "تمام"، اكتب أول مقال وانشره.
+        </li>
+      </ol>
+      <p class="note">الدومين الخاص (زي <code>ahmed.com</code>) اختياري تمامًا وبيتكلف حوالي ١٠ إلى ١٥ دولار في السنة، وتقدر تضيفه بعدين من نفس صفحة Pages. الموقع شغال مجانًا من غيره.</p>
+    </div>
+  </details>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap"><span>لوحة النشر — مدونة أحمد</span><span>مش ظاهرة للزوار</span></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "blog.publish.settings";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function setStatus(node, kind, text) {
+    node.className = "status show " + kind;
+    node.textContent = text;
+  }
+
+  function loadSettings() {
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { s = {}; }
+    $("owner").value = s.owner || "";
+    $("repo").value = s.repo || "";
+    $("branch").value = s.branch || "main";
+    $("path").value = s.path || "posts.txt";
+    $("token").value = s.token || "";
+    return s;
+  }
+
+  function readSettings() {
+    return {
+      owner: $("owner").value.trim(),
+      repo: $("repo").value.trim(),
+      branch: ($("branch").value.trim() || "main"),
+      path: ($("path").value.trim() || "posts.txt"),
+      token: $("token").value.trim()
+    };
+  }
+
+  function missing(s) {
+    var out = [];
+    if (!s.owner) out.push("اسم المستخدم");
+    if (!s.repo) out.push("اسم المستودع");
+    if (!s.token) out.push("التوكن");
+    return out;
+  }
+
+  function b64enc(str) {
+    var bytes = new TextEncoder().encode(str), bin = "", i;
+    for (i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  function b64dec(b64) {
+    var bin = atob((b64 || "").replace(/\s/g, ""));
+    var bytes = new Uint8Array(bin.length), i;
+    for (i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function apiUrl(s) {
+    return "https://api.github.com/repos/" + encodeURIComponent(s.owner) + "/" +
+      encodeURIComponent(s.repo) + "/contents/" + s.path.split("/").map(encodeURIComponent).join("/");
+  }
+  function headers(s) {
+    return {
+      "Authorization": "Bearer " + s.token,
+      "Accept": "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "Content-Type": "application/json"
+    };
+  }
+
+  function explain(status, body) {
+    if (status === 401) return "التوكن غلط أو انتهت صلاحيته. اعمل واحد جديد وحطه في الإعدادات.";
+    if (status === 403) return "التوكن مش عنده صلاحية الكتابة. تأكد إن Contents = Read and write.";
+    if (status === 404) return "اسم المستخدم أو المستودع أو اسم الملف مش موجود. راجع الإعدادات.";
+    if (status === 409) return "حصل تعارض بسيط، جرّب تنشر تاني.";
+    if (status === 422) return "البيانات مرفوضة من GitHub. جرّب تاني بعد شوية.";
+    return "حصلت مشكلة (" + status + "). " + ((body && body.message) || "");
+  }
+
+  function getFile(s) {
+    return fetch(apiUrl(s) + "?ref=" + encodeURIComponent(s.branch), { headers: headers(s) })
+      .then(function (r) {
+        if (r.status === 404) return { sha: null, text: "" };
+        return r.json().then(function (j) {
+          if (!r.ok) throw new Error(explain(r.status, j));
+          return { sha: j.sha, text: b64dec(j.content) };
+        });
+      });
+  }
+
+  function putFile(s, text, sha, message) {
+    var payload = { message: message, content: b64enc(text), branch: s.branch };
+    if (sha) payload.sha = sha;
+    return fetch(apiUrl(s), { method: "PUT", headers: headers(s), body: JSON.stringify(payload) })
+      .then(function (r) {
+        return r.json().then(function (j) {
+          if (!r.ok) throw new Error(explain(r.status, j));
+          return j;
+        });
+      });
+  }
+
+  function blockFor(title, date, body) {
+    var clean = body.replace(/\r/g, "").replace(/^\s+|\s+$/g, "");
+    return "# " + title + "\n" + date + "\n" + clean + "\n\n";
+  }
+
+  function splitBlocks(text) {
+    return text.replace(/\r/g, "").split(/(?=^# )/m);
+  }
+
+  $("publishBtn").addEventListener("click", function () {
+    var st = $("status");
+    var s = readSettings();
+    var miss = missing(s);
+    var title = $("title").value.trim();
+    var date = $("date").value;
+    var body = $("body").value.trim();
+
+    if (miss.length) {
+      setStatus(st, "err", "ناقص: " + miss.join("، ") + ". افتح قسم الإعدادات وحطهم.");
+      $("settingsPanel").open = true;
+      return;
+    }
+    if (!title) { setStatus(st, "err", "اكتب عنوان المقال الأول."); $("title").focus(); return; }
+    if (!body) { setStatus(st, "err", "المقال فاضي. اكتب النص الأول."); $("body").focus(); return; }
+    if (!date) date = new Date().toISOString().slice(0, 10);
+
+    var btn = this;
+    btn.disabled = true;
+    setStatus(st, "info", "بينشر...");
+
+    getFile(s).then(function (cur) {
+      if (cur.text.indexOf("# " + title + "\n") !== -1) {
+        throw new Error("فيه مقال بنفس العنوان منشور قبل كده. غيّر العنوان شوية.");
+      }
+      var next = blockFor(title, date, body) + cur.text.replace(/^\s+/, "");
+      return putFile(s, next, cur.sha, "نشر مقال: " + title);
+    }).then(function () {
+      var site = "https://" + s.owner + ".github.io/" + s.repo + "/";
+      setStatus(st, "ok", "تم النشر ✓ المقال هيظهر على الموقع في خلال دقيقة: " + site);
+      $("title").value = ""; $("body").value = "";
+    }).catch(function (e) {
+      setStatus(st, "err", e.message || "حصلت مشكلة، جرّب تاني.");
+    }).then(function () { btn.disabled = false; });
+  });
+
+  $("copyBtn").addEventListener("click", function () {
+    var st = $("status");
+    var title = $("title").value.trim() || "عنوان المقال";
+    var date = $("date").value || new Date().toISOString().slice(0, 10);
+    var text = blockFor(title, date, $("body").value);
+    function done() { setStatus(st, "ok", "اتنسخ ✓ الصقه في أول ملف posts.txt على GitHub."); }
+    function fallback(t) {
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { setStatus(st, "err", "مش قادر أنسخ. حدد النص وانسخه بإيدك."); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text); });
+    } else { fallback(text); }
+  });
+
+  $("saveBtn").addEventListener("click", function () {
+    var s = readSettings();
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+    setStatus($("status2"), "ok", "اتحفظت ✓");
+  });
+
+  $("testBtn").addEventListener("click", function () {
+    var s = readSettings();
+    var miss = missing(s);
+    if (miss.length) { setStatus($("status2"), "err", "ناقص: " + miss.join("، ")); return; }
+    setStatus($("status2"), "info", "بيختبر...");
+    getFile(s).then(function (cur) {
+      var n = (cur.text.match(/^# /gm) || []).length;
+      setStatus($("status2"), "ok", "تمام ✓ الاتصال شغال، وفيه " + n + " مقال منشور.");
+      try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+    }).catch(function (e) {
+      setStatus($("status2"), "err", e.message || "الاتصال فشل.");
+    });
+  });
+
+  function renderList(text) {
+    var box = $("postList");
+    box.innerHTML = "";
+    var blocks = splitBlocks(text).filter(function (b) { return b.indexOf("# ") === 0; });
+    if (!blocks.length) {
+      box.innerHTML = '<p class="hint">مفيش مقالات لسه.</p>';
+      return;
+    }
+    blocks.forEach(function (b) {
+      var lines = b.split("\n");
+      var firstLine = lines[0];
+      var title = firstLine.slice(2).trim();
+      var date = (lines[1] || "").trim();
+
+      var row = document.createElement("div");
+      row.className = "list-post";
+      var left = document.createElement("div");
+      var t = document.createElement("div"); t.className = "t"; t.textContent = title;
+      var d = document.createElement("div"); d.className = "d"; d.textContent = date;
+      left.appendChild(t); left.appendChild(d);
+      row.appendChild(left);
+
+      var del = document.createElement("button");
+      del.className = "btn danger";
+      del.type = "button";
+      del.textContent = "امسح";
+      del.addEventListener("click", function () {
+        if (!confirm("تمسح مقال \u201C" + title + "\u201D؟")) return;
+        var s = readSettings();
+        var miss = missing(s);
+        if (miss.length) { setStatus($("status3"), "err", "ناقص: " + miss.join("، ")); return; }
+        del.disabled = true;
+        setStatus($("status3"), "info", "بيمسح...");
+        getFile(s).then(function (cur) {
+          var kept = splitBlocks(cur.text).filter(function (b2) {
+            return b2.indexOf(firstLine) !== 0;
+          }).join("");
+          return putFile(s, kept, cur.sha, "مسح مقال: " + title);
+        }).then(function () {
+          setStatus($("status3"), "ok", "اتمسح ✓");
+          refresh();
+        }).catch(function (e) {
+          setStatus($("status3"), "err", e.message || "المسح فشل.");
+          del.disabled = false;
+        });
+      });
+      row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+
+  function refresh() {
+    var s = readSettings();
+    var miss = missing(s);
+    if (miss.length) { setStatus($("status3"), "err", "حط الإعدادات الأول: " + miss.join("، ")); return; }
+    setStatus($("status3"), "info", "بيحمّل...");
+    getFile(s).then(function (cur) {
+      $("status3").className = "status";
+      renderList(cur.text);
+    }).catch(function (e) {
+      setStatus($("status3"), "err", e.message || "مش قادر أجيب المقالات.");
+    });
+  }
+
+  $("refreshBtn").addEventListener("click", refresh);
+
+  var saved = loadSettings();
+  $("date").value = new Date().toISOString().slice(0, 10);
+  if (missing(saved).length === 0) { refresh(); } else { $("settingsPanel").open = true; }
+})();
+</script>
+</body>
+          </html>
