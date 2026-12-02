@@ -148,6 +148,19 @@ img{max-width:100%;height:auto}
   .status.info{background:#1d1e22;color:var(--ink-2)}
 }
 
+
+/* ===== صفحة التطبيقات ===== */
+.apps{padding-bottom:34px}
+.app-item{display:flex;gap:16px;align-items:flex-start;padding:24px 0;border-top:1px solid var(--rule)}
+.app-item:first-of-type{border-top:0;padding-top:14px}
+.app-icon{width:64px;height:64px;border-radius:14px;flex-shrink:0;box-shadow:0 1px 3px rgba(27,26,23,.12)}
+.app-body{flex:1;min-width:0}
+.app-body h2{font-family:var(--sans);font-weight:600;font-size:1.15rem;margin:0 0 6px}
+.app-meta{font-family:var(--sans);font-size:.75rem;color:var(--muted);margin:0 0 8px;display:flex;gap:10px;flex-wrap:wrap}
+.app-desc{margin:0 0 12px;color:var(--ink-2);font-size:.98rem}
+.app-dl{display:inline-flex;align-items:center;font-family:var(--sans);font-weight:600;font-size:.85rem;color:#fff;background:var(--accent);text-decoration:none;padding:10px 26px;border-radius:10px;min-height:44px}
+.app-dl:hover{background:#0c4e43}
+.apps-note{font-size:.85rem;color:var(--muted);border-top:1px solid var(--rule);padding:16px 0 30px;margin:0}
 </style>
 </head>
 <body>
@@ -157,6 +170,7 @@ img{max-width:100%;height:auto}
     <a class="brand" href="#/"><span class="mark"></span><span id="brandName">مدونة أحمد</span></a>
     <nav class="nav">
       <a href="#/">الرئيسية</a>
+      <a href="#/apps">تطبيقاتي</a>
       <a href="#/about">عن المدونة</a>
     </nav>
   </div>
@@ -194,7 +208,9 @@ var SITE = {
   "use strict";
 
   var POSTS_URL = "posts.txt";
+  var APPS_URL = "apps.txt";
   var posts = [];
+  var apps = [];
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -261,6 +277,91 @@ var SITE = {
     push();
     out.sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
     return out;
+  }
+
+  /* ---- قراءة ملف التطبيقات apps.txt ----
+     كل تطبيق: سطر يبدأ بـ "# " فيه الاسم، بعده أسطر اختيارية "مفتاح: قيمة"
+     (version و size و file و icon)، وباقي الأسطر هي الوصف. */
+  function parseApps(txt) {
+    var lines = (txt || "").replace(/\r/g, "").split("\n");
+    var out = [], cur = null, i, line;
+    function push() {
+      if (cur && cur.title) {
+        out.push({
+          title: cur.title,
+          version: cur.version,
+          size: cur.size,
+          file: cur.file,
+          icon: cur.icon,
+          desc: cur.body.join("\n").trim().replace(/\s+/g, " ")
+        });
+      }
+      cur = null;
+    }
+    for (i = 0; i < lines.length; i++) {
+      line = lines[i];
+      if (line.indexOf("# ") === 0) {
+        push();
+        cur = { title: line.slice(2).trim(), version: "", size: "", file: "", icon: "", body: [] };
+      } else if (cur) {
+        var m = line.match(/^(version|size|file|icon)\s*:\s*(.*)$/);
+        if (m) { cur[m[1]] = m[2].trim(); continue; }
+        cur.body.push(line);
+      }
+    }
+    push();
+    return out;
+  }
+
+  /* ---- صفحة التطبيقات ---- */
+  function renderApps() {
+    document.title = "تطبيقاتي — " + SITE.title;
+    var main = document.getElementById("app");
+    main.innerHTML = "";
+
+    var hero = el("section", "hero"), hw = wrap();
+    hw.appendChild(el("h1", null, "تطبيقاتي"));
+    hw.appendChild(el("p", null, "تطبيقات أندرويد من عملي، بتتحمّل ملف APK وبتتثبّت على الموبايل مباشرة."));
+    hw.appendChild(el("div", "rule"));
+    hero.appendChild(hw);
+    main.appendChild(hero);
+
+    var sec = el("section", "apps"), sw = wrap();
+    if (!apps.length) {
+      sw.appendChild(el("p", "empty", "مفيش تطبيقات منشورة لسه."));
+    }
+    apps.forEach(function (a) {
+      var item = el("article", "app-item");
+      if (a.icon) {
+        var img = el("img", "app-icon");
+        img.src = a.icon;
+        img.alt = a.title;
+        img.width = 64;
+        img.height = 64;
+        img.loading = "lazy";
+        item.appendChild(img);
+      }
+      var body = el("div", "app-body");
+      body.appendChild(el("h2", null, a.title));
+      var meta = el("p", "app-meta");
+      if (a.version) meta.appendChild(el("span", null, "الإصدار " + a.version));
+      if (a.size) meta.appendChild(el("span", null, a.size));
+      body.appendChild(meta);
+      if (a.desc) body.appendChild(el("p", "app-desc", a.desc));
+      if (a.file) {
+        var dl = el("a", "app-dl", "تحميل التطبيق");
+        dl.href = a.file;
+        dl.setAttribute("download", "");
+        body.appendChild(dl);
+      }
+      item.appendChild(body);
+      sw.appendChild(item);
+    });
+    if (apps.length) {
+      sw.appendChild(el("p", "apps-note", "طريقة التثبيت: حمّل الملف وافتحه، ولو الموبايل طلب السماح بالتثبيت من مصادر غير معروفة وافق من الإعدادات. ده طبيعي لأي تطبيق بينزّل من خارج متجر بلاي."));
+    }
+    sec.appendChild(sw);
+    main.appendChild(sec);
   }
 
   /* ---- الصفحة الرئيسية ---- */
@@ -382,6 +483,7 @@ var SITE = {
       for (var i = 0; i < posts.length; i++) if (posts[i].slug === slug) { found = posts[i]; break; }
       if (found) { renderPost(found); window.scrollTo(0, 0); return; }
     }
+    if (h === "#/apps") { renderApps(); window.scrollTo(0, 0); return; }
     if (h === "#/about") { renderAbout(); window.scrollTo(0, 0); return; }
     renderHome();
   }
@@ -418,7 +520,14 @@ var SITE = {
     renderContact();
     fetch(POSTS_URL, { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
-      .then(function (t) { posts = parsePosts(t); render(); })
+      .then(function (t) {
+        posts = parsePosts(t);
+        return fetch(APPS_URL, { cache: "no-store" })
+          .then(function (r2) { return r2.ok ? r2.text() : ""; })
+          .then(function (t2) { apps = parseApps(t2); })
+          .catch(function () { apps = []; });
+      })
+      .then(function () { render(); })
       .catch(function () {
         var main = document.getElementById("app");
         main.innerHTML = "";
